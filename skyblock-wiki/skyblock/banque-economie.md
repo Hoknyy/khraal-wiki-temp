@@ -2,34 +2,38 @@
 icon: coins
 ---
 
-# Banque & Économie
+# 💰 Banque, valeur & classement
 
-Chaque île possède sa propre banque partagée entre les membres.
+## 🏦 La banque d'île
 
----
+Chaque île a sa **banque**, partagée entre les membres. C'est elle qui paye les **améliorations** de l'île et le changement des quêtes d'île.
 
-## Commandes banque
-
-| Commande | Description |
+| Commande | Ce que ça fait |
 | --- | --- |
-| `/is bank` | Affiche le solde de la banque d'île. |
-| `/is bank deposit <montant>` | Dépose de l'argent dans la banque. |
-| `/is bank withdraw <montant>` | Retire de l'argent de la banque. |
-| `/is bank history` | Consulte l'historique des transactions. |
+| `/is bank` | 💳 Affiche le solde de l'île |
+| `/is bank deposit <montant>` | ➕ Dépose de ton argent dans la banque |
+| `/is bank withdraw <montant>` | ➖ Retire de l'argent de la banque |
+| `/is bank history [page]` | 📒 L'historique : qui a déposé ou retiré, et quand |
 
 {% hint style="info" %}
-L'historique est paginé : utilise `/is bank history 2` pour voir la page suivante.
+🔐 Le chef choisit dans `/is perms` quels rôles peuvent **retirer** de l'argent.
 {% endhint %}
 
----
+## 💎 La valeur de ton île
 
-## Valeur de l'île
+Ton île vaut le **prix au `/shop`** de ses **spawners** et de ses **blocs précieux**, plus l'argent de sa **banque**. La valeur s'affiche directement en argent.
 
-| Commande | Description |
+| Commande | Ce que ça fait |
 | --- | --- |
-| `/is value` | Affiche la valeur totale de ton île. |
-| `/is value refresh` | Recalcule la valeur de ton île. |
+| `/is value` | Ouvre le détail : total, spawners, blocs, banque et ce qui vaut le plus |
+| `/is value refresh` | Force le recalcul (sur ton île) |
 
 {% hint style="success" %}
-La valeur de ton île dépend des blocs et spawners que tu as placés. Plus ta valeur est élevée, plus tu montes dans le classement.
+🔄 La valeur se met à jour **toute seule** quand quelqu'un est sur ton île. `/is value refresh` sert juste à la forcer, une fois par minute.
 {% endhint %}
+
+## 🏆 Le classement des îles
+
+`/is top` affiche les **îles les plus riches** du serveur. Plus ta valeur monte, plus tu grimpes !
+
+Il existe aussi un classement par **SkyPoints** pour le [Pass d'île](pass-ile.md), avec des spawners à gagner à chaque fin de saison. 🎉
