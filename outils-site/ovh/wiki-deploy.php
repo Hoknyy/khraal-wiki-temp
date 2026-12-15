@@ -8,6 +8,7 @@
  * (signature RS256, émetteur, audience, dépôt, propriétaire, branche main).
  *
  * Source : dépôt Hoknyy/khraal-wiki-temp, dossier outils-site/ovh/.
+ * Compatible PHP 7.4 (version de l'hébergement khraal.fr au 15/12/2026).
  */
 declare(strict_types=1);
 
@@ -16,6 +17,7 @@ const KH_JWKS      = 'https://token.actions.githubusercontent.com/.well-known/jw
 const KH_AUDIENCE  = 'https://khraal.fr';
 const KH_OWNER_ID  = '37546602'; // compte GitHub Hoknyy
 const KH_REF       = 'refs/heads/main';
+const KH_CSP       = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
 const KH_MAX_BYTES = 40 * 1024 * 1024;
 // dépôt (minuscules) => dossier sous www/ ; 'protege' = mot de passe .htpasswd obligatoire
 const KH_SITES = [
@@ -144,7 +146,7 @@ $zip = new ZipArchive();
 if ($zip->open($up['tmp_name']) !== true) { kh_fin(400, 'zip illisible'); }
 for ($i = 0; $i < $zip->numFiles; $i++) {
     $nom = (string) $zip->getNameIndex($i);
-    if ($nom === '' || $nom[0] === '/' || str_contains($nom, '\\') || preg_match('#(^|/)\.\.(/|$)#', $nom)) {
+    if ($nom === '' || $nom[0] === '/' || strpos($nom, '\\') !== false || preg_match('#(^|/)\.\.(/|$)#', $nom)) {
         kh_fin(400, 'zip refusé');
     }
 }
@@ -154,7 +156,9 @@ $zip->close();
 
 // Le .htaccess du site est écrit ici, jamais repris du zip.
 @unlink("$neuf/.htaccess");
-$ht = "Options -Indexes\nErrorDocument 404 /" . $site['dossier'] . "/404.html\n";
+// La CSP stricte de www/.htaccess bloque les petits scripts inline de Material : on la remplace ici.
+$ht = "Options -Indexes\nErrorDocument 404 /" . $site['dossier'] . "/404.html\n"
+    . "<IfModule mod_headers.c>\nHeader always set Content-Security-Policy \"" . KH_CSP . "\"\n</IfModule>\n";
 if ($site['protege']) {
     $ht = "AuthType Basic\nAuthName \"Wiki staff Khraal\"\nAuthUserFile \"$KH_HTPASSWD\"\nRequire valid-user\n"
         . "<IfModule mod_headers.c>\nHeader always set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n" . $ht;
