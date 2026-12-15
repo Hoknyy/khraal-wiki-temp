@@ -1,0 +1,57 @@
+/* Habillage Khraal pour le wiki (Material for MkDocs) */
+:root {
+  --kh-gold: #f2b134;
+}
+.md-typeset .kh-lead {
+  font-size: 1.05rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: -0.6rem;
+}
+.md-typeset h1 { font-weight: 800; }
+
+/* Étapes (stepper GitBook) */
+.md-typeset .kh-stepper { counter-reset: kh-step; margin: 1.2em 0; }
+.md-typeset .kh-step {
+  position: relative;
+  counter-increment: kh-step;
+  padding: 0 0 1.1em 3rem;
+  border-left: 2px solid var(--md-default-fg-color--lightest);
+  margin-left: 1rem;
+}
+.md-typeset .kh-step:last-child { border-left-color: transparent; padding-bottom: 0.2em; }
+.md-typeset .kh-step::before {
+  content: counter(kh-step);
+  position: absolute;
+  left: -1rem;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 4px var(--md-default-bg-color);
+}
+.md-typeset .kh-step > :first-child { margin-top: 0.15rem; }
+.md-typeset .kh-step h3 { margin-top: 0.2rem; }
+
+/* Cartes */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.6rem;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-accent-fg-color);
+}
+
+/* Encadrés sans titre : un peu plus d'air */
+.md-typeset .admonition, .md-typeset details { border-radius: 0.5rem; font-size: 0.75rem; }
+.md-typeset table:not([class]) { border-radius: 0.5rem; }
+.md-typeset .admonition.info, .md-typeset details.info { background: rgba(0, 184, 212, 0.07); }
+.md-typeset .admonition.success, .md-typeset details.success { background: rgba(0, 200, 83, 0.07); }
+.md-typeset .admonition.warning, .md-typeset details.warning { background: rgba(255, 145, 0, 0.08); }
+.md-typeset .admonition.danger, .md-typeset details.danger { background: rgba(255, 23, 68, 0.07); }
+.md-typeset details.question { background: rgba(100, 221, 23, 0.05); }

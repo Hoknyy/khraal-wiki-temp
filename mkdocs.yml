@@ -1,0 +1,78 @@
+# Site du wiki joueurs Khraal (Skyblock), publié sur https://khraal.fr/wiki/
+# Les pages restent dans skyblock-wiki/ (format GitBook) : outils-site/gitbook.py
+# les traduit pour Material for MkDocs et construit le menu depuis SUMMARY.md.
+site_name: Khraal · Wiki Skyblock
+site_description: "Le guide du Skyblock de Khraal : bien débuter, ton île, les rangs, les expéditions, l'économie."
+site_url: https://khraal.fr/wiki/
+docs_dir: skyblock-wiki
+site_dir: site
+exclude_docs: |
+  SUMMARY.md
+copyright: Khraal · play.khraal.fr
+
+theme:
+  name: material
+  custom_dir: outils-site/theme
+  language: fr
+  font: false
+  icon:
+    logo: material/island
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+
+extra_css:
+  - assets/khraal.css
+
+extra:
+  generator: false
+
+hooks:
+  - outils-site/gitbook.py
+
+plugins:
+  - search:
+      lang: fr
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: false
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite

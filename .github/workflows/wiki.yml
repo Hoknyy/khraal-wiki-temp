@@ -1,0 +1,39 @@
+# Construit le wiki joueurs (MkDocs Material) et le met en ligne sur https://khraal.fr/wiki/
+# à chaque changement sur main. Aucun secret : l'hébergement vérifie un jeton OIDC GitHub
+# (voir outils-site/ovh/wiki-deploy.php).
+name: Wiki khraal.fr
+
+on:
+  push:
+    branches: [main]
+    paths: ["skyblock-wiki/**", "mkdocs.yml", "outils-site/**", ".github/workflows/wiki.yml"]
+  pull_request:
+    paths: ["skyblock-wiki/**", "mkdocs.yml", "outils-site/**", ".github/workflows/wiki.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: wiki-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire le site
+        run: |
+          python3 -m venv /tmp/mk
+          /tmp/mk/bin/pip install -q -r outils-site/requirements.txt
+          NO_MKDOCS_2_WARNING=1 /tmp/mk/bin/mkdocs build --strict
+          (cd site && zip -qr ../site.zip .)
+      - name: Mettre en ligne sur khraal.fr
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          JETON=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fkhraal.fr" | jq -r .value)
+          curl --fail-with-body -sS --retry 2 --form-string "jeton=$JETON" \
+            -F "site=@site.zip;type=application/zip" https://khraal.fr/wiki-deploy.php
