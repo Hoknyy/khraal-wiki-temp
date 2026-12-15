@@ -2,54 +2,51 @@
 icon: compass
 ---
 
-# Commandes de téléportation
+# 🧭 Téléportation & homes
 
-Déplace-toi rapidement à travers les shards du serveur. Toutes ces commandes fonctionnent entre les serveurs.
+Déplace-toi vite sur tout le Skyblock. Ces commandes marchent **entre les serveurs** : pas besoin d'être sur le même que ton ami.
 
----
+## 🏠 Spawn & retour
 
-## Spawn & Retour
-
-| Commande | Description |
+| Commande | Ce que ça fait |
 | --- | --- |
-| `/spawn` | Te téléporte au spawn du serveur. |
-| `/back` | Retourne à ta position précédente après une mort ou une téléportation. |
-
----
-
-## Homes
-
-Sauvegarde tes lieux préférés et téléporte-toi rapidement.
-
-| Commande | Description |
-| --- | --- |
-| `/sethome [nom]` | Crée un home à ta position actuelle. |
-| `/home [nom]` | Te téléporte à un de tes homes. |
-| `/delhome <nom>` | Supprime un home. |
+| `/spawn` | 🏛️ Te téléporte au spawn |
+| `/is home` | 🏝️ Te téléporte sur ton île |
+| `/back` 🔓 | ↩️ Te ramène à ta position d'avant (après une mort ou une téléportation) |
+| `/lobby` ou `/hub` | 🚪 Retour au lobby de Khraal |
 
 {% hint style="info" %}
-Le nombre de homes dépend de ton grade. Par défaut tu en as 1.
+🔓 `/back` se débloque au rang **Cuivre II**.
 {% endhint %}
 
-### Limites de homes par grade
+## 📍 Homes
 
-| Grade | Nombre de homes |
+Enregistre tes endroits préférés et reviens-y en une commande.
+
+| Commande | Ce que ça fait |
 | --- | --- |
-| Joueur | 1 |
-| VIP | 3 |
-| VIP+ | 5 |
-| MVP | 10 |
-
----
-
-## Téléportation entre joueurs
-
-| Commande | Description |
-| --- | --- |
-| `/tpa <joueur>` | Demande à te téléporter vers un joueur. |
-| `/tphere <joueur>` | Demande à un joueur de venir vers toi. |
-| `/tpaccept` | Accepte une demande de téléportation. |
+| `/sethome <nom>` | Crée un home à ta position |
+| `/home [nom]` | Va à un de tes homes (sans nom : la liste) |
+| `/delhome <nom>` | Supprime un home |
 
 {% hint style="success" %}
-Ces commandes fonctionnent même si le joueur est sur un autre shard.
+🏠 **Plus de homes :** les rangs en donnent jusqu'à **4** (3 à Cuivre I, 4 à Diamant I), et les **grades** de la `/boutique` en donnent bien plus.
 {% endhint %}
+
+## 👋 Rejoindre un joueur
+
+| Commande | Ce que ça fait |
+| --- | --- |
+| `/tpa <joueur>` | Demande à te téléporter vers un joueur |
+| `/tpaccept` | Accepte la demande que tu as reçue |
+| `/tpdeny` | Refuse la demande |
+
+{% hint style="warning" %}
+⏳ Une demande expire au bout de **60 secondes**.
+{% endhint %}
+
+## 🧭 Et aussi
+
+* 📍 Les **warps du serveur** : voir [Warps du serveur](warps.md).
+* 🌍 Les **îles des autres joueurs** : voir [Warps publics](../skyblock/warps-publics.md).
+* 🧭 Les **expéditions** : voir [Expéditions](../aventure/expeditions.md).

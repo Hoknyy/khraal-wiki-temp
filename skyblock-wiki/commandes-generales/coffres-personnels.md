@@ -2,38 +2,52 @@
 icon: box-open
 ---
 
-# Coffres personnels (Vaults)
+# 📦 Coffres personnels (/pv)
 
-Tes coffres personnels te suivent partout. Ils sont synchronisés entre tous les serveurs.
+Tes **coffres personnels** te suivent partout : ils sont **partagés entre tous les serveurs** du Skyblock. Parfait pour ranger tes objets précieux.
 
----
-
-## Commandes
-
-| Commande | Description |
+| Commande | Ce que ça fait |
 | --- | --- |
-| `/pv` | Ouvre ton coffre personnel #1. |
-| `/pv <numéro>` | Ouvre le coffre numéro N. |
-| `/pv list` | Affiche la liste de tes coffres non vides. |
-| `/pv delete <numéro>` | Supprime le contenu d'un coffre. |
+| `/pv` | Ouvre le menu de tes coffres |
+| `/pv <numéro>` | Ouvre directement le coffre numéro N |
+| `/ec` 🔓 | Ouvre aussi tes coffres personnels |
+
+Alias : `/chest`, `/vault`, `/playervaults`.
 
 {% hint style="info" %}
-Aliases disponibles : `/chest`, `/vault`, `/playervaults`
+🎒 Sur le Skyblock, il n'y a **pas d'Ender Chest** : `/ec` et `/enderchest` ouvrent tes coffres personnels. `/ec` se débloque au rang **Diamant III**, ou plus tôt avec le grade **Céleste**.
 {% endhint %}
 
----
+## 📏 Taille et nombre de coffres
 
-## Taille et nombre de coffres
+{% tabs %}
+{% tab title="🏅 Avec les rangs" %}
+Ton **premier coffre** grandit avec tes rangs :
 
-Le nombre de coffres et leur taille dépendent de ton grade :
+| Rang | Taille du coffre 1 |
+| --- | --- |
+| Or I | 4 lignes |
+| Émeraude I | 5 lignes |
+| Obsidienne III | 6 lignes |
+{% endtab %}
 
-| Grade | Nombre de coffres | Taille |
-| --- | --- | --- |
-| Joueur | 1 | 1 ligne (9 slots) |
-| VIP | 3 | 3 lignes (27 slots) |
-| VIP+ | 5 | 4 lignes (36 slots) |
-| MVP | 10 | 6 lignes (54 slots) |
+{% tab title="👑 Avec les grades" %}
+Les **grades** de la `/boutique` te donnent **plus de coffres** :
+
+| Grade | Coffres |
+| --- | --- |
+| ☁️ Céleste | 2 |
+| 🛡️ Paladin | 3 |
+| 😇 Archange | 4 |
+| 🌌 Empyréen | 5 |
+| ✨ Divin | 6 |
+{% endtab %}
+{% endtabs %}
 
 {% hint style="warning" %}
-Tu ne peux pas ouvrir le même coffre sur deux serveurs en même temps. Cette limite protège contre la duplication.
+🔒 Un coffre ne peut pas être ouvert **sur deux serveurs en même temps**. Ça protège tes objets contre les bugs de duplication.
 {% endhint %}
+
+## 👀 Montrer un coffre
+
+`/showpv` partage un **aperçu** de l'un de tes coffres dans le chat. Les autres peuvent regarder, sans rien prendre.
